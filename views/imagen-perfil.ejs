@@ -1,0 +1,26 @@
+<main class="contenedor contenedor-formularios">
+  <h1><%= nombrePagina%></h1>
+
+  <form class="default-form" method="POST" enctype="multipart/form-data">
+    <div class="campo">
+      <label for="imagen">Imagen</label>
+      <input type="file" name="imagen" id="imagen" />
+    </div>
+    <% if(usuario.imagen){%>
+    <div class="campo">
+      <label for="imagen-actual">Imagen Actual</label>
+      <img
+        src="/uploads/usuarios/<%= usuario.imagen%>"
+        alt="Imagen Usuario"
+        width="400"
+      />
+    </div>
+    <%} else{ %>
+    <p>No hay Imagen</p>
+    <%} %>
+
+    <div class="campo enviar">
+      <input type="submit" value="Subir Imagen" class="btn btn-rosa" />
+    </div>
+  </form>
+</main>

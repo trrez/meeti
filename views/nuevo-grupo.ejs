@@ -1,0 +1,48 @@
+<main class="contenedor contenedor-formularios no-padding">
+  <h1><%= nombrePagina%></h1>
+
+  <form
+    action="/nuevo-grupo"
+    class="default-form"
+    method="POST"
+    enctype="multipart/form-data"
+  >
+    <div class="campo">
+      <label for="nombre">Nombre</label>
+      <input type="text" name="nombre" placeholder="Nombre Grupo" />
+    </div>
+
+    <div class="campo">
+      <label for="categoria">Categoria</label>
+      <select name="categoriaId" id="categoria">
+        <option value="" selected disabled>--- Elige una categoria ---</option>
+
+        <% categorias.forEach(categoria => { %>
+        <option value="<%= categoria.id %>"><%= categoria.nombre %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="imagen">Imagen</label>
+      <input type="file" name="imagen" id="imagen" />
+    </div>
+
+    <div class="campo">
+      <label for="url">Sitio Web</label>
+      <input type="url" name="url" id="url" placeholder="Sitio web" />
+    </div>
+
+    <div class="campo descripcion">
+      <label>Descripcion</label>
+      <div class="contenedor-editor">
+        <input id="x" type="hidden" name="descripcion" />
+        <trix-editor input="x"></trix-editor>
+      </div>
+    </div>
+
+    <div class="campo enviar">
+      <input type="submit" value="Crear Grupo" class="btn btn-rosa" />
+    </div>
+  </form>
+</main>
